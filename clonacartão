@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Sorteio Free Fire</title>
+<style>
+body { text-align:center; font-family:Arial; padding:30px; background:#f1f2f6; }
+button { width:60px; height:60px; margin:5px; font-size:18px; border-radius:10px; border:none; background:#70a1ff; color:white; cursor:pointer; }
+button:disabled { background:#ccc; cursor:not-allowed; }
+#resultado { margin-top:20px; font-size:18px; }
+</style>
+</head>
+<body>
+<h2>Escolha um número</h2>
+<div id="botoes"></div>
+<div id="resultado"></div>
+<script>
+const premio = 7; 
+const botoes = document.getElementById("botoes");
+const resultado = document.getElementById("resultado");
+if (localStorage.getItem("jaTentou")) {
+  resultado.innerHTML = "⛔ Você já participou deste sorteio.";
+} else {
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i;
+    btn.onclick = function() {
+      localStorage.setItem("jaTentou", "sim");
+      botoes.innerHTML = "";
+      if (i === premio) {
+        resultado.innerHTML = "🎉 <b>Parabéns! Você ganhou!</b><br><b>Email:</b> chavesdoito123@gmail.com<br><b>Senha:</b> V9#Qm!72Lp@x";
+      } else {
+        resultado.innerHTML = "❌ Não foi dessa vez! Obrigado por participar 😊";
+      }
+    };
+    botoes.appendChild(btn);
+  }
+}
+</script>
+</body>
+</html>
